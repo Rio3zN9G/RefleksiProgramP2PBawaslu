@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentasi Sinematik: Pengawasan Partisipatif & Demokrasi</title>
+     <!-- SEO Meta Tags -->
+    <meta name="title" content="Pengawasan Partisipatif & Data: Sebuah Refleksi Kritis P2P Bawaslu.">
+    <meta name="description" content="Pengawasan Partisipatif & Data: Sebuah Refleksi Kritis P2P Bawaslu. Disusun oleh Ario Zulkaesi Nubli.">
+    <meta name="keywords" content="Pengawasan Partisipatif & Data: Sebuah Refleksi Kritis P2P Bawaslu., bawaslu, P2P, demokrasi, pengawasan partisipatif, P2P Bawaslu, politik, refleksi kritis, partisipasi sipil, Ario Zulkaesi Nubli, esai demokrasi, civic engagement, pendidikan pemilu">
+    <meta name="author" content="Ario Zulkaesi Nubli">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="id">
+    <meta name="theme-color" content="#dc2626">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://refleksiprogramp2pbawaslu.vercel.app/">
+    <meta property="og:title" content="Pengawasan Partisipatif & Data: Sebuah Refleksi Kritis P2P Bawaslu.">
+    <meta property="og:description" content="Pengawasan Partisipatif & Data: Sebuah Refleksi Kritis P2P Bawaslu.">
+    <meta property="og:image" content="kon1.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://refleksiprogramp2pbawaslu.vercel.app/">
+    <meta property="twitter:title" content="Pengawasan Partisipatif & Data: Sebuah Refleksi Kritis P2P Bawaslu.">
+    <meta property="twitter:description" content="Pengawasan Partisipatif & Data: Sebuah Refleksi Kritis P2P Bawaslu.">
+    <meta property="twitter:image" content="kon1.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="shortcut icon" href="logo.png">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://refleksiprogramp2pbawaslu.vercel.app/">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --primary-color: #dc2626;
+            --grid-color: rgba(220, 38, 38, 0.1);
+        }
+
+        /* Custom styles for the cinematic design */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: #f3f4f6;
+            overflow: hidden; /* Prevent default scrolling */
+        }
+
+        .background-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            transition: background-color 0.8s ease;
+        }
+
+        .futuristic-grid {
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(var(--grid-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+            background-size: 40px 40px;
+            transition: opacity 0.8s ease;
+        }
+
+        /* Styling for each full-screen section/slide */
+        .fullscreen-section {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            visibility: hidden; /* Hide by default, controlled by GSAP */
+            opacity: 0;
+        }
+
+        /* Text reveal styling */
+        .line-parent {
+            overflow: hidden;
+        }
+        .line-child {
+            transform: translateY(100%);
+        }
+
+        /* Text with a red glow effect */
+        .red-glow-text {
+            color: #fff;
+            text-shadow: 0 0 8px rgba(220, 38, 38, 0.7), 0 0 15px rgba(220, 38, 38, 0.5);
+        }
+
+        /* Futuristic card with 3D hover effect */
+        .futuristic-card {
+            background-color: rgba(26, 26, 26, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(220, 38, 38, 0.3);
+            box-shadow: 0 0 20px rgba(220, 38, 38, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transform-style: preserve-3d;
+        }
+
+        /* Side navigation dots */
+        #side-nav {
+            position: fixed;
+            top: 50%;
+            right: 2rem;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            z-index: 100;
+        }
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            background-color: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .nav-dot:hover {
+            background-color: rgba(220, 38, 38, 0.8);
+        }
+        .nav-dot.active {
+            background-color: var(--primary-color);
+            transform: scale(1.5);
+            box-shadow: 0 0 10px var(--primary-color);
+        }
+
+        /* Navigation buttons */
+        .nav-button {
+            background-color: transparent;
+            color: white;
+            border: 2px solid var(--primary-color);
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(220, 38, 38, 0.5);
+            transform-style: preserve-3d;
+        }
+        .nav-button:hover {
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 0 20px rgba(220, 38, 38, 0.8);
+        }
+        .nav-button:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-container">
+        <div class="futuristic-grid"></div>
+    </div>
+
+    <!-- Side Navigation -->
+    <nav id="side-nav"></nav>
+
+    <!-- Main Content Sections -->
+    <main>
+        <!-- Section 1: Hero -->
+        <section id="section-0" class="fullscreen-section">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-black mb-4 red-glow-text line-parent">
+                    <span class="line-child">HEGEMONI DEMOKRASI</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto line-parent">
+                   <span class="line-child">Pengawasan Partisipatif & Data: Sebuah Refleksi Kritis P2P Bawaslu.</span>
+                </p>
+                <div class="mt-8 text-lg text-red-500 line-parent">
+                    <span class="line-child">Di susun oleh; @Ario Zulkaesi Nubli</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Pendahuluan -->
+        <section id="section-1" class="fullscreen-section">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl font-bold mb-6 red-glow-text line-parent"><span class="line-child">Pendahuluan</span></h2>
+                <p class="text-lg leading-relaxed text-gray-300 line-parent"><span class="line-child">Demokrasi yang matang menuntut partisipasi lebih dari sekadar hak suara; ia membutuhkan mata kritis yang siap mengawasi setiap detik proses elektoral. Program Pendidikan Pengawas Partisipatif (P2P) hadir sebagai respons strategis, bertujuan mentransformasi warga biasa menjadi intelektual elektoral. Esai ini mengupas peran strategis pengawasan partisipatif, mengintegrasikan data riset, dan merumuskan rencana aksi krusial para alumni P2P Bawaslu.</span></p>
+            </div>
+        </section>
+        
+        <!-- Section 3: Analisis Data -->
+        <section id="section-2" class="fullscreen-section">
+            <div class="container mx-auto grid md:grid-cols-5 gap-12 items-center w-full">
+                <div class="md:col-span-2 text-left">
+                    <h2 class="text-3xl font-bold mb-6 red-glow-text line-parent"><span class="line-child">Analisis Data</span></h2>
+                    <p class="text-lg leading-relaxed mb-4 text-gray-300 line-parent"><span class="line-child">Partisipasi sipil mendesak karena kondisi empiris. Data menunjukkan kerentanan signifikan: <strong class="text-red-500">menurunnya kepercayaan publik</strong> pasca-pemilu dan <strong class="text-red-500">prevalensi politik uang</strong> yang bergerak secara siluman dan terorganisir.</span></p>
+                    <p class="text-lg leading-relaxed text-gray-300 line-parent"><span class="line-child">Ini menciptakan jurang legitimasi yang hanya bisa dijembatani oleh masyarakat sipil independen, di mana alumni P2P memiliki keunggulan komparatif.</span></p>
+                </div>
+                <div class="md:col-span-3 futuristic-card p-6 rounded-lg">
+                     <h3 class="font-bold text-center mb-4 text-white">Tren Kepercayaan Publik</h3>
+                    <canvas id="trustChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Tantangan Pasca-P2P -->
+        <section id="section-3" class="fullscreen-section">
+            <div class="max-w-5xl mx-auto text-center">
+                 <h2 class="text-3xl font-bold mb-6 red-glow-text line-parent"><span class="line-child">Tantangan Pasca-P2P</span></h2>
+                <p class="text-lg leading-relaxed max-w-3xl mx-auto mb-12 text-gray-300 line-parent"><span class="line-child">Tantangan terbesar adalah transisi dari "lulusan program" menjadi penggerak otonom. Risiko demobilisasi sangat rentan tanpa program lanjutan.</span></p>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="futuristic-card p-8 rounded-lg text-left">
+                        <h3 class="text-2xl font-bold text-white mb-3">Spektrum Kelembagaan</h3>
+                        <p class="text-gray-400">Melembagakan skill pengawasan tanpa terkesan menjadi "organ underbow" Bawaslu. Ketergantungan pada arahan formal akan mengebiri daya kritik dan merusak citra objektif.</p>
+                    </div>
+                    <div class="futuristic-card p-8 rounded-lg text-left">
+                        <h3 class="text-2xl font-bold text-white mb-3">Spektrum Digital</h3>
+                        <p class="text-gray-400">Bertransformasi dari pengawas TPS menjadi pemantau siber, mampu membedah serangan disinformasi terstruktur yang menuntut literasi digital kompeten.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Rencana Aksi -->
+        <section id="section-4" class="fullscreen-section">
+            <div class="max-w-6xl mx-auto text-center">
+                <h2 class="text-3xl font-bold mb-6 red-glow-text line-parent"><span class="line-child">Rencana Aksi & Harapan Strategis</span></h2>
+                <p class="text-lg max-w-4xl mx-auto mb-12 text-gray-300 line-parent"><span class="line-child">Rencana ke depan harus diarahkan pada pembangunan kapasitas <i class="text-red-500">self-sustaining</i> dan advokasi berorientasi data, yang terfokus pada tiga pilar utama:</span></p>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="futuristic-card p-8 rounded-lg">
+                        <h3 class="text-xl font-bold mb-3 text-white">1. Jaringan Sipil Berbasis Data</h3>
+                        <p class="text-gray-400">Membentuk konsorsium mandiri dan menciptakan data hub informal untuk temuan pelanggaran, menghasilkan analisis big data pemilu yang tajam.</p>
+                    </div>
+                    <div class="futuristic-card p-8 rounded-lg">
+                        <h3 class="text-xl font-bold mb-3 text-white">2. Advokasi Kebijakan Proaktif</h3>
+                        <p class="text-gray-400">Mengadvokasi perbaikan UU Pemilu, terutama terkait celah hukum disinformasi, dan menjadi sumber input teknokratis bagi legislator.</p>
+                    </div>
+                    <div class="futuristic-card p-8 rounded-lg">
+                        <h3 class="text-xl font-bold mb-3 text-white">3. Ekstensi Partisipasi</h3>
+                        <p class="text-gray-400">Memperluas pengawasan ke kebijakan publik lokal (anggaran desa, infrastruktur) untuk menanamkan budaya politik bersih secara berkelanjutan.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 6: Penutup -->
+        <section id="section-5" class="fullscreen-section">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl font-bold mb-6 red-glow-text line-parent"><span class="line-child">Penutup</span></h2>
+                <p class="text-lg leading-relaxed text-gray-300 line-parent"><span class="line-child">Investasi P2P Bawaslu hanya akan optimal jika alumni mampu bertransformasi menjadi jaringan sipil independen, didorong otonomi intelektual, dan berorientasi data. Advokasi kebijakan dan ekstensi pengawasan adalah kunci untuk mengubah pengawasan musiman menjadi hegemoni demokrasi yang berkesinambungan.</span></p>
+                 <button id="restart-btn" class="nav-button mt-8">
+                    <i class="fas fa-redo mr-2"></i>Mulai dari Awal
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Navigation Controls -->
+    <div class="fixed bottom-8 left-1/2 -translate-x-1/2 flex gap-4 z-50">
+        <button id="prev-btn" class="nav-button">
+            <i class="fas fa-arrow-left mr-2"></i>Sebelumnya
+        </button>
+        <button id="next-btn" class="nav-button">
+            Selanjutnya<i class="fas fa-arrow-right ml-2"></i>
+        </button>
+    </div>
+
+    <!-- Chart.js & GSAP -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('.fullscreen-section');
+            const sideNav = document.getElementById('side-nav');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const restartBtn = document.getElementById('restart-btn');
+            
+            let currentSectionIndex = 0;
+            let isAnimating = false;
+            let navDots = [];
+            const backgroundColors = ["#0a0a0a", "#1a0f0f", "#111827", "#1f1f1f", "#1a1a2e", "#2a0a0a"];
+
+            // Create side navigation dots
+            sections.forEach((_, index) => {
+                const dot = document.createElement('div');
+                dot.classList.add('nav-dot');
+                dot.dataset.index = index;
+                dot.addEventListener('click', () => showSection(index));
+                sideNav.appendChild(dot);
+                navDots.push(dot);
+            });
+
+            function animateContentOut(section, onComplete) {
+                const elements = section.querySelectorAll(".line-child, .futuristic-card, canvas, .nav-button");
+                gsap.to(elements, {
+                    y: '-100%',
+                    opacity: 0,
+                    stagger: 0.05,
+                    duration: 0.5,
+                    ease: 'power3.in',
+                    onComplete: onComplete
+                });
+            }
+
+            function animateContentIn(section) {
+                const elements = section.querySelectorAll(".line-child, .futuristic-card, canvas, .nav-button");
+                gsap.fromTo(elements, 
+                    { y: '100%', opacity: 0 },
+                    {
+                        y: '0%',
+                        opacity: 1,
+                        stagger: 0.1,
+                        duration: 0.8,
+                        ease: 'power3.out',
+                        delay: 0.4,
+                        onComplete: () => isAnimating = false
+                    }
+                );
+            }
+            
+            function showSection(index) {
+                if (index < 0 || index >= sections.length || index === currentSectionIndex || isAnimating) return;
+                
+                isAnimating = true;
+                const oldSection = sections[currentSectionIndex];
+                const newSection = sections[index];
+
+                animateContentOut(oldSection, () => {
+                    gsap.to(oldSection, {
+                        opacity: 0,
+                        visibility: 'hidden',
+                        duration: 0.1
+                    });
+                    
+                    gsap.to('body', { '--bg-color': backgroundColors[index], duration: 0.8, ease: 'sine.inOut' });
+
+                    gsap.set(newSection, { visibility: 'visible' });
+                    gsap.to(newSection, {
+                        opacity: 1,
+                        duration: 0.1,
+                        onComplete: () => {
+                            currentSectionIndex = index;
+                            animateContentIn(newSection);
+                            updateNav();
+                        }
+                    });
+                });
+            }
+
+            function updateNav() {
+                navDots.forEach((dot, i) => dot.classList.toggle('active', i === currentSectionIndex));
+                prevBtn.disabled = currentSectionIndex === 0;
+                nextBtn.disabled = currentSectionIndex === sections.length - 1;
+            }
+
+            prevBtn.addEventListener('click', () => showSection(currentSectionIndex - 1));
+            nextBtn.addEventListener('click', () => showSection(currentSectionIndex + 1));
+            restartBtn.addEventListener('click', () => showSection(0));
+
+            // Initialize the first section
+            gsap.set(sections[0], { visibility: 'visible', opacity: 1 });
+            animateContentIn(sections[0]);
+            updateNav();
+
+            // 3D Hover Effect for Cards and Buttons
+            const interactiveElements = document.querySelectorAll('.futuristic-card, .nav-button');
+            interactiveElements.forEach(el => {
+                el.addEventListener('mousemove', (e) => {
+                    const rect = el.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const { width, height } = rect;
+                    const rotateX = gsap.utils.mapRange(0, height, -10, 10, y);
+                    const rotateY = gsap.utils.mapRange(0, width, 10, -10, x);
+                    
+                    gsap.to(el, {
+                        rotationX: rotateX,
+                        rotationY: rotateY,
+                        transformPerspective: 1000,
+                        ease: 'power1.out',
+                        duration: 0.5
+                    });
+                });
+                el.addEventListener('mouseleave', () => {
+                    gsap.to(el, {
+                        rotationX: 0,
+                        rotationY: 0,
+                        ease: 'power3.out',
+                        duration: 1
+                    });
+                });
+            });
+
+            // Chart.js Configuration
+            const ctx = document.getElementById('trustChart').getContext('2d');
+            new Chart(ctx, { type: 'line', data: { labels: ['Pra-Pemilu', 'Hari Pemungutan', 'Pasca-Konflik Hasil'], datasets: [{ label: 'Tingkat Kepercayaan Publik (%)', data: [82, 78, 65], backgroundColor: 'rgba(220, 38, 38, 0.2)', borderColor: '#dc2626', borderWidth: 3, pointBackgroundColor: '#fff', pointBorderColor: '#dc2626', pointHoverRadius: 7, pointHoverBackgroundColor: '#fff', pointHoverBorderColor: '#dc2626', tension: 0.4 }] }, options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: false, min: 50, max: 100, ticks: { color: '#9ca3af' }, grid: { color: 'rgba(220, 38, 38, 0.2)' } }, x: { ticks: { color: '#9ca3af' }, grid: { color: 'rgba(220, 38, 38, 0.2)' } } } } });
+        });
+    </script>
+</body>
+</html>
+
